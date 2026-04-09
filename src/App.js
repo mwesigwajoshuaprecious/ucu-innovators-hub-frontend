@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import SubmitProject from './pages/SubmitProject';
+import ProjectList from './pages/ProjectList';
+import PrivateRoute from './components/PrivateRoute';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<ProjectList />} /> {/* Public */}
+
+        {/* Protected routes */}
+        <Route element={<PrivateRoute allowedRoles={['admin', 'supervisor']} />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+        <Route element={<PrivateRoute allowedRoles={['student']} />}>
+          <Route path="/submit" element={<SubmitProject />} />
+        </Route>
+      </Routes>
     </div>
   );
 }
-
 export default App;
